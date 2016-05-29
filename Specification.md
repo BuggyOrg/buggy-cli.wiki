@@ -47,8 +47,8 @@ Nodes are classified as **atomic** nodes or **compound** nodes. Both have
 an id as well as input and output ports. Nodes represent the implementation
 of some concept with the following distinction:
 
-**Atomic**: Those nodes are the basic building blocks of every program.
-**Compound**: These are nodes that have a graph as their implementation.
+- **Atomic**: Those nodes are the basic building blocks of every program.
+- **Compound**: These are nodes that have a graph as their implementation.
   This graph must follow the same conditions as discussed above. But all
   input nodes of the compound node are output nodes in the sub graph
   and vice versa.
