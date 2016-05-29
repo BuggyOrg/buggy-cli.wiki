@@ -5,9 +5,9 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
 document are to be interpreted as described in
 [RFC 2119](http://tools.ietf.org/html/rfc2119).
 
-Buggy Specification **Draft**. Last updated: 2016/05/27
+Buggy Specification **Draft**. Last updated: 2016/05/29
 
-# Buggy
+# Buggy Structure
 
 Buggy is a data flow transformation system based on a CSP [1,2] semantic.
 The basic input type is a graph that:
@@ -157,13 +157,49 @@ A reference might look like this:
 { "meta": "atomicNode", "version": "1.0.0", "name": "thisAtomicNode"}
 ```
 
-### Lambda functions
+### Lambda Nodes
 
-Lambda functions pass functions as data. Those functions are encoded as
-sub graphs inside of the lambda function. A lambda function is, in this
-sense, similar to a compound node. But it only has one child and this
-child is never connected to the lambda function itself. It is contained
-inside of the lambda node.
+Lambda nodes pass functions as data. Those functions are encoded as
+sub graphs inside of the lambda node. A lambda node is, in this
+sense, similar to a compound node. But it is in fact an atomic node and
+always has exactly one child and this child is never connected to
+the lambda function itself. It is contained inside of the lambda node
+and thus its parent node is the lambda node.
+
+The lambda function, the contained graph inside the lambda node,
+can itself contain compound or atomic nodes. It is a child of the
+lambda node.
+
+# Buggy Semantics
+
+A Buggy graph can be understood as a connected sequetial processes,
+similar to CSP [1,2]. The nodes describe operations and the edges
+denote a data transfer between nodes.
+
+The structure can also be understood as a control flow graph in which
+every incoming edge describes the preconditions for every operation
+(e.g. node). And every outgoing edge is a precondition for the succesors.
+
+## Atomics
+
+Each atomic node must describe a sequential program that can read and
+send data via channels. This also means, that there must be a clear
+causality between receiving and sending data. An atomic must send data on
+all output ports after it received data on all input ports. It is not
+possible to send data after reading only one of many input ports. The
+operation that the node performs can ignore input data, but the atomic
+node must read all input from its ports. It also must send on all
+output ports before receiving data again. There are two special cases:
+
+- **Sources**: If a node has no input ports, it will send data
+  indefinitely.
+- **Sinks**: If a node has no output ports, it can receive data
+  indefinitely
+
+### Special Forms
+
+Not all necessary operations can be described with the above definition
+of atomics.
 
 # References
 
