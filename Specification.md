@@ -28,6 +28,11 @@ For those edges the following must hold:
 Furthermore there are *special* edges that go from nodes to other nodes
 (not from ports). They will be explained later in this document.
 
+Each node can have input and output ports. An input port receives data
+whereas an output port sends data. In any node each port name must be
+unique. That also means that no input port can share the same name
+with an output port.
+
 ## Data format
 
 Information in the Buggy system is always encoded as JSON documents.
