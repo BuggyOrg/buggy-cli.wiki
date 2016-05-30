@@ -20,7 +20,7 @@ This graph has *normal* edges (simply called edges) that carry the data.
 For those edges the following must hold:
 
 - They must connect an output port to an input port. The direction must
-  points from output ports to input ports
+  point from output ports to input ports
 - They must not induce cycles in any way in the graph.
 - Edges must not cross hierarchy borders. The only way to pass data
   into another hierarchy level is through ports.
